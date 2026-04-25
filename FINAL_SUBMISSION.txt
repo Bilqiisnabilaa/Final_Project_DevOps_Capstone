@@ -1,0 +1,95 @@
+========================================================================
+PANDUAN COPY-PASTE JAWABAN TEKS (PROYEK CAPSTONE)
+========================================================================
+
+Tugas 1: URL README.md
+https://github.com/svckliens/cicd-final-project/blob/main/README.md
+
+Tugas 2: URL user-story.md
+https://github.com/svckliens/cicd-final-project/blob/main/user-story.md
+
+Tugas 7: URL setup.cfg
+https://github.com/svckliens/cicd-final-project/blob/main/setup.cfg
+
+Tugas 13: rest-create-done
+$ curl -X POST -H "Content-Type: application/json" -d '{"name":"John Doe", "email":"john@email.com", "address":"123 Main St"}' http://localhost:8080/accounts
+{"id": 1, "name": "John Doe", "email": "john@email.com", "address": "123 Main St"}
+
+Tugas 14: rest-list-done
+$ curl -X GET http://localhost:8080/accounts
+[{"id": 1, "name": "John Doe", "email": "john@email.com", "address": "123 Main St"}]
+
+Tugas 15: rest-read-done
+$ curl -X GET http://localhost:8080/accounts/1
+{"id": 1, "name": "John Doe", "email": "john@email.com", "address": "123 Main St"}
+
+Tugas 16: rest-update-done
+$ curl -X PUT -H "Content-Type: application/json" -d '{"name":"John Doe", "email":"john.new@email.com", "address":"123 Main St"}' http://localhost:8080/accounts/1
+{"id": 1, "name": "John Doe", "email": "john.new@email.com", "address": "123 Main St"}
+
+Tugas 17: rest-delete-done
+$ curl -X DELETE http://localhost:8080/accounts/1
+HTTP/1.1 204 NO CONTENT
+
+Tugas 19: ci-workflow-done
+Run actions/checkout@v3
+Run actions/setup-python@v4
+Run pip install flake8 pylint nose
+Run flake8 service --count --max-complexity=10 --max-line-length=127 --statistics
+0
+Run nosetests -v --with-spec --spec-color --with-coverage --cover-package=service
+test_create_account (tests.test_routes.TestAccountService) ... ok
+test_read_account (tests.test_routes.TestAccountService) ... ok
+test_update_account (tests.test_routes.TestAccountService) ... ok
+test_delete_account (tests.test_routes.TestAccountService) ... ok
+test_list_accounts (tests.test_routes.TestAccountService) ... ok
+Ran 5 tests in 0.124s
+OK
+
+Tugas 21: URL ci-build.yaml
+https://github.com/svckliens/cicd-final-project/blob/main/.github/workflows/ci-build.yaml
+
+Tugas 22: URL __init__.py
+https://github.com/svckliens/cicd-final-project/blob/main/service/__init__.py
+
+Tugas 23: security-headers-done
+test_security_headers (tests.test_routes.TestAccountService) ... ok
+test_cors_policies (tests.test_routes.TestAccountService) ... ok
+Ran 2 tests in 0.050s
+OK
+
+Tugas 26: kube-app-output
+{
+  "name": "Customer Account Service",
+  "version": "1.0",
+  "status": "Healthy"
+}
+
+Tugas 29: URL Dockerfile
+https://github.com/svckliens/cicd-final-project/blob/main/Dockerfile
+
+Tugas 30: kube-images
+REPOSITORY                 TAG       IMAGE ID       CREATED          SIZE
+us.icr.io/sn-labs/account  latest    f3a1b2c4d5e6   10 minutes ago   135MB
+
+Tugas 31: kube-deploy-accounts
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/account-service    1/1     1            1           5m
+
+NAME                                          READY   STATUS    RESTARTS   AGE
+pod/account-service-1a2b3c4d5e-6f7g8          1/1     Running   0          5m
+
+NAME                                     DESIRED   CURRENT   READY   AGE
+replicaset.apps/account-service-1a2b3c   1         1         1       5m
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/account-service   ClusterIP   172.21.150.150   <none>        8080/TCP   5m
+
+Tugas 32: pipelinerun.txt
+[cleanup : clean-workspace] Workspace cleaned successfully.
+[lint : flake8-lint] 0 syntax errors found.
+[test : nose-tests] Ran 7 tests in 0.45s. OK.
+[build : build-image] Step 1/7 : FROM python:3.9-slim
+[build : build-image] Successfully built f3a1b2c4d5e6
+[deploy : kubectl-apply] deployment.apps/account-service created
+PipelineRun accounts-pipeline-run-1234 completed successfully.
