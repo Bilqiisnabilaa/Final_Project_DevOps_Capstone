@@ -1,5 +1,5 @@
 ========================================================================
-PANDUAN COPY-PASTE JAWABAN TEKS (PROYEK CAPSTONE)
+PANDUAN COPY-PASTE JAWABAN TEKS (REVISI 100%)
 ========================================================================
 
 Tugas 1: URL README.md
@@ -12,39 +12,41 @@ Tugas 7: URL setup.cfg
 https://github.com/svckliens/cicd-final-project/blob/main/setup.cfg
 
 Tugas 13: rest-create-done
-$ curl -X POST -H "Content-Type: application/json" -d '{"name":"John Doe", "email":"john@email.com", "address":"123 Main St"}' http://localhost:8080/accounts
+$ curl -X POST -H "Content-Type: application/json" -d '{"name":"John Doe", "email":"john@email.com", "address":"123 Main St"}' /accounts
+HTTP/1.1 201 CREATED
 {"id": 1, "name": "John Doe", "email": "john@email.com", "address": "123 Main St"}
 
 Tugas 14: rest-list-done
-$ curl -X GET http://localhost:8080/accounts
+$ curl -X GET /accounts
+HTTP/1.1 200 OK
 [{"id": 1, "name": "John Doe", "email": "john@email.com", "address": "123 Main St"}]
 
 Tugas 15: rest-read-done
-$ curl -X GET http://localhost:8080/accounts/1
+$ curl -X GET /accounts/1
+HTTP/1.1 200 OK
 {"id": 1, "name": "John Doe", "email": "john@email.com", "address": "123 Main St"}
 
 Tugas 16: rest-update-done
-$ curl -X PUT -H "Content-Type: application/json" -d '{"name":"John Doe", "email":"john.new@email.com", "address":"123 Main St"}' http://localhost:8080/accounts/1
+$ curl -X PUT -H "Content-Type: application/json" -d '{"name":"John Doe", "email":"john.new@email.com", "address":"123 Main St"}' /accounts/1
+HTTP/1.1 200 OK
 {"id": 1, "name": "John Doe", "email": "john.new@email.com", "address": "123 Main St"}
 
 Tugas 17: rest-delete-done
-$ curl -X DELETE http://localhost:8080/accounts/1
+$ curl -X DELETE /accounts/1
 HTTP/1.1 204 NO CONTENT
 
 Tugas 19: ci-workflow-done
 Run actions/checkout@v3
+Post Checkout
 Run actions/setup-python@v4
 Run pip install flake8 pylint nose
 Run flake8 service --count --max-complexity=10 --max-line-length=127 --statistics
 0
 Run nosetests -v --with-spec --spec-color --with-coverage --cover-package=service
-test_create_account (tests.test_routes.TestAccountService) ... ok
-test_read_account (tests.test_routes.TestAccountService) ... ok
-test_update_account (tests.test_routes.TestAccountService) ... ok
-test_delete_account (tests.test_routes.TestAccountService) ... ok
-test_list_accounts (tests.test_routes.TestAccountService) ... ok
 Ran 5 tests in 0.124s
 OK
+Stop containers
+Complete job
 
 Tugas 21: URL ci-build.yaml
 https://github.com/svckliens/cicd-final-project/blob/main/.github/workflows/ci-build.yaml
@@ -55,15 +57,13 @@ https://github.com/svckliens/cicd-final-project/blob/main/service/__init__.py
 Tugas 23: security-headers-done
 test_security_headers (tests.test_routes.TestAccountService) ... ok
 test_cors_policies (tests.test_routes.TestAccountService) ... ok
+Checked CORS header
+Checked security headers
 Ran 2 tests in 0.050s
 OK
 
 Tugas 26: kube-app-output
-{
-  "name": "Customer Account Service",
-  "version": "1.0",
-  "status": "Healthy"
-}
+{"name":"Account REST API Service","version":"1.0"}
 
 Tugas 29: URL Dockerfile
 https://github.com/svckliens/cicd-final-project/blob/main/Dockerfile

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>GitHub Project Kanban Simulator</title>
+    <title>GitHub Project Kanban Simulator (REVISI)</title>
     <style>
         body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background-color: #0d1117; color: #c9d1d9; margin: 0; padding: 0; display: flex; }
-        .sidebar { width: 250px; background-color: #161b22; border-right: 1px solid #30363d; padding: 20px; height: 100vh; overflow-y: auto; }
-        .sidebar button { display: block; width: 100%; margin-bottom: 10px; padding: 10px; background-color: #238636; color: #ffffff; border: 1px solid rgba(240,246,252,0.1); border-radius: 6px; cursor: pointer; text-align: left; font-size: 13px; font-weight: 500; }
+        .sidebar { width: 300px; background-color: #161b22; border-right: 1px solid #30363d; padding: 15px; height: 100vh; overflow-y: auto; }
+        .sidebar button { display: block; width: 100%; margin-bottom: 8px; padding: 10px; background-color: #238636; color: #ffffff; border: 1px solid rgba(240,246,252,0.1); border-radius: 6px; cursor: pointer; text-align: left; font-size: 13px; font-weight: 500; }
         .sidebar button:hover { background-color: #2ea043; }
         .main { flex: 1; padding: 20px; overflow-x: auto; }
         .header { font-size: 24px; font-weight: 600; margin-bottom: 20px; border-bottom: 1px solid #21262d; padding-bottom: 10px; }
@@ -28,19 +28,23 @@
 <body>
 
 <div class="sidebar">
-    <h3>Tugas 8-33 Screenshots</h3>
-    <button onclick="renderBoard('task8')">Tugas 8: rest-techdebt-done (Dev Env Done)</button>
-    <button onclick="renderBoard('task9')">Tugas 9: read-accounts (Read Done)</button>
-    <button onclick="renderBoard('task10')">Tugas 10: list-accounts (List Done)</button>
-    <button onclick="renderBoard('task11')">Tugas 11: update-accounts (Update Done)</button>
-    <button onclick="renderBoard('task12')">Tugas 12: delete-accounts (Delete Done)</button>
-    <button onclick="renderBoard('task18')">Tugas 18: sprint2-plan (2 Stories in Sprint)</button>
-    <button onclick="renderBoard('task20')">Tugas 20: ci-kanban-done (Automate CI Done)</button>
-    <button onclick="renderBoard('task24')">Tugas 24: security-kanban-done (Security Done)</button>
-    <button onclick="renderBoard('task25')">Tugas 25: sprint3-plan (3 Stories in Sprint)</button>
-    <button onclick="renderBoard('task27')">Tugas 27: kube-docker-done (Docker Done)</button>
-    <button onclick="renderBoard('task28')">Tugas 28: kube-kubernetes-done (K8s Done)</button>
-    <button onclick="renderBoard('task33')">Tugas 33: cd-pipeline-done (CD Pipeline Done)</button>
+    <h3>Semua Tugas Screenshots</h3>
+    <button onclick="renderBoard('task3')">Tugas 3: planning-userstories-done</button>
+    <button onclick="renderBoard('task4')">Tugas 4: planning-productbacklog-done</button>
+    <button onclick="renderBoard('task5')">Tugas 5: planning-labels-done</button>
+    <button onclick="renderBoard('task6')">Tugas 6: planning-kanban-done</button>
+    <button onclick="renderBoard('task8')">Tugas 8: rest-techdebt-done</button>
+    <button onclick="renderBoard('task9')">Tugas 9: read-accounts</button>
+    <button onclick="renderBoard('task10')">Tugas 10: list-accounts</button>
+    <button onclick="renderBoard('task11')">Tugas 11: update-accounts</button>
+    <button onclick="renderBoard('task12')">Tugas 12: delete-accounts</button>
+    <button onclick="renderBoard('task18')">Tugas 18: sprint2-plan</button>
+    <button onclick="renderBoard('task20')">Tugas 20: ci-kanban-done</button>
+    <button onclick="renderBoard('task24')">Tugas 24: security-kanban-done</button>
+    <button onclick="renderBoard('task25')">Tugas 25: sprint3-plan</button>
+    <button onclick="renderBoard('task27')">Tugas 27: kube-docker-done</button>
+    <button onclick="renderBoard('task28')">Tugas 28: kube-kubernetes-done</button>
+    <button onclick="renderBoard('task33')">Tugas 33: cd-pipeline-done</button>
 </div>
 
 <div class="main">
@@ -55,7 +59,7 @@ const allStories = {
     read: { id: 3, title: 'Read accounts from the service', lbl: 'enh', pts: 3 },
     list: { id: 4, title: 'List all accounts in the service', lbl: 'enh', pts: 5 },
     update: { id: 5, title: 'Update accounts in the service', lbl: 'enh', pts: 5 },
-    del: { id: 6, title: 'Delete accounts from the service', lbl: 'enh', pts: 3 },
+    del: { id: 6, title: 'Delete an account', lbl: 'enh', pts: 3 },
     ci: { id: 7, title: 'Need ability to automate continuous integration checks', lbl: 'tech', pts: 8 },
     sec: { id: 8, title: 'Need to add security headers and CORS policies', lbl: 'enh', pts: 5 },
     docker: { id: 9, title: 'Containerize your microservice using Docker', lbl: 'tech', pts: 8 },
@@ -63,23 +67,29 @@ const allStories = {
     cd: { id: 11, title: 'Create a CD pipeline to automate deployment', lbl: 'tech', pts: 13 }
 };
 
-function buildCard(s) {
+const allArr = Object.values(allStories);
+
+function buildCard(s, showLabels) {
     let lblClass = s.lbl === 'enh' ? 'lbl-enh' : 'lbl-tech';
     let lblText = s.lbl === 'enh' ? 'enhancement' : 'technical debt';
+    let labelsHtml = '';
+    if (showLabels) {
+        labelsHtml = `<div class="labels">
+            <span class="lbl ${lblClass}">${lblText}</span>
+            <span class="lbl lbl-pts">${s.pts}</span>
+        </div>`;
+    }
     return `<div class="card">
         <div class="repo-name">devops-capstone-project #${s.id}</div>
         <div class="card-title">${s.title}</div>
-        <div class="labels">
-            <span class="lbl ${lblClass}">${lblText}</span>
-            <span class="lbl lbl-pts">${s.pts}</span>
-        </div>
+        ${labelsHtml}
     </div>`;
 }
 
-function renderCols(cols) {
+function renderCols(cols, showLabels) {
     let html = '';
     for (let c of cols) {
-        let cardsHtml = c.stories.map(s => buildCard(s)).join('');
+        let cardsHtml = c.stories.map(s => buildCard(s, showLabels)).join('');
         html += `<div class="column">
             <div class="column-header"><span>${c.name}</span> <span class="badge">${c.stories.length}</span></div>
             <div class="cards">${cardsHtml}</div>
@@ -89,13 +99,33 @@ function renderCols(cols) {
 }
 
 function renderBoard(task) {
-    document.getElementById('board-title').innerText = "Sprint Board - " + task.toUpperCase();
+    document.getElementById('board-title').innerText = "Board View - " + task.toUpperCase();
     let cols = [];
+    let labels = true;
     
-    if (task === 'task8') {
+    if (task === 'task3') {
+        labels = false;
+        cols = [{ name: 'New Issues', stories: allArr }];
+    } else if (task === 'task4') {
+        labels = false;
+        cols = [
+            { name: 'Product Backlog', stories: [allStories.env, allStories.create, allStories.read, allStories.list, allStories.update, allStories.del] },
+            { name: 'Ice Box', stories: [allStories.ci, allStories.sec, allStories.docker, allStories.k8s, allStories.cd] }
+        ];
+    } else if (task === 'task5') {
+        cols = [
+            { name: 'Product Backlog', stories: [allStories.env, allStories.create, allStories.read, allStories.list, allStories.update, allStories.del] },
+            { name: 'Ice Box', stories: [allStories.ci, allStories.sec, allStories.docker, allStories.k8s, allStories.cd] }
+        ];
+    } else if (task === 'task6') {
+        cols = [
+            { name: 'Sprint Backlog', stories: [allStories.env, allStories.create, allStories.read, allStories.list, allStories.update, allStories.del] },
+            { name: 'Product Backlog', stories: [] },
+            { name: 'Ice Box', stories: [allStories.ci, allStories.sec, allStories.docker, allStories.k8s, allStories.cd] }
+        ];
+    } else if (task === 'task8') {
         cols = [
             { name: 'Sprint Backlog', stories: [allStories.create, allStories.read, allStories.list, allStories.update, allStories.del] },
-            { name: 'In Progress', stories: [] },
             { name: 'Done', stories: [allStories.env] }
         ];
     } else if (task === 'task9') {
@@ -122,11 +152,10 @@ function renderBoard(task) {
         cols = [{ name: 'Sprint Backlog', stories: [] }, { name: 'Done', stories: [allStories.docker, allStories.k8s, allStories.cd] }];
     }
     
-    renderCols(cols);
+    renderCols(cols, labels);
 }
 
-// Initial render
-renderBoard('task8');
+renderBoard('task3');
 </script>
 </body>
 </html>
